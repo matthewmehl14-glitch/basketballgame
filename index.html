@@ -3,8 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Arcade Hoops Multiplayer</title>
-    
+    <title>Arcade Hoops 3D Multiplayer</title>
+
+    <!-- Three.js ES Module Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+        }
+    }
+    </script>
+
     <script>
         const cssLink = document.createElement('link');
         cssLink.rel = 'stylesheet';
@@ -14,26 +24,36 @@
 </head>
 <body>
     <div id="lobby">
-        <h1>ARCADE HOOPS</h1>
+        <h1>ARCADE HOOPS 3D</h1>
         <button id="createBtn">Create New Game</button>
-        <br><br>
-        <p>OR</p>
-        <input type="text" id="roomCode" placeholder="Enter 4-digit code" maxlength="4">
-        <button id="joinBtn">Join Game</button>
+        <div class="divider">OR</div>
+        <div class="join-row">
+            <input type="text" id="roomCode" placeholder="4-digit code" maxlength="4" inputmode="numeric">
+            <button id="joinBtn">Join Game</button>
+        </div>
     </div>
 
     <div id="gameArea" style="display: none;">
         <div id="scoreboard">
-            <div class="score-box">P1 Score: <br><span id="p1Score">0</span></div>
-            <!-- Timer default changed to 30 -->
-            <div class="timer-box">Time: <br><span id="timer">30</span></div>
-            <div class="score-box">P2 Score: <br><span id="p2Score">0</span></div>
+            <div class="score-box">P1 SCORE<br><span id="p1Score">0</span></div>
+            <div class="timer-box">TIME<br><span id="timer">30</span></div>
+            <div class="score-box">P2 SCORE<br><span id="p2Score">0</span></div>
         </div>
-        <p>Room Code: <strong id="displayRoomCode"></strong></p>
-        
+        <p class="room-label">Room Code: <strong id="displayRoomCode"></strong></p>
+
         <div id="gameWrapper">
-            <canvas id="gameCanvas" width="800" height="500"></canvas>
-            
+            <canvas id="gameCanvas"></canvas>
+
+            <!-- Crisp HUD Overlay for Power Bar & Status -->
+            <div id="hudOverlay">
+                <div id="statusText">Waiting for Player 2 to join...</div>
+                <div id="powerBarTrack">
+                    <div id="sweetSpot"></div>
+                    <div id="powerCursor"></div>
+                </div>
+            </div>
+
+            <!-- Rematch Overlay -->
             <div id="rematchOverlay">
                 <h2 id="winnerText"></h2>
                 <button id="readyBtn">READY UP FOR REMATCH</button>
